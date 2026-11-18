@@ -1,4 +1,4 @@
-"""Upbeat 120 BPM house/afro-pop bed for the car videos, so cuts can land on the beat (0.5 s).
+"""Calm 120 BPM (half-time) lo-fi bed for the car videos, so cuts can land on the beat (0.5 s).
 python beat.py out.wav seconds [break_at]   break_at = time of the price card: one bar drops to a filtered pad, then a hit."""
 import sys, wave, numpy as np
 out, dur = sys.argv[1], float(sys.argv[2]); brk = float(sys.argv[3]) if len(sys.argv) > 3 else None
@@ -27,41 +27,37 @@ def bass(m, d):
     e, t = env(d, 0.005, 3.5); ph = 2 * np.pi * f(m) * t
     return np.tanh(1.6 * (np.sin(ph) + 0.35 * np.sin(2 * ph))) * e * 0.5
 def pluck(m, d=0.35):
-    e, t = env(d, 0.002, 9); ph = 2 * np.pi * f(m) * t
+    e, t = env(d, 0.004, 5); ph = 2 * np.pi * f(m) * t
     return (np.sin(ph) + 0.5 * np.sin(2 * ph + 0.3) * np.exp(-t * 14) + 0.2 * np.sin(3 * ph)) * e * 0.45
 def stab(ms, d=0.28):
     e, t = env(d, 0.004, 7); return sum(np.sin(2 * np.pi * f(m) * t) + 0.3 * np.sign(np.sin(2 * np.pi * f(m) * 1.003 * t)) for m in ms) * e * 0.13
 def pad(ms, d):
     t = np.arange(int(d * SR)) / SR; e = np.clip(t / 0.3, 0, 1) * np.clip((d - t) / 0.3, 0, 1)
     return sum(np.sin(2 * np.pi * f(m) * t) + np.sin(2 * np.pi * f(m) * 1.004 * t) for m in ms) * e * 0.05
-CH = [(45, [57, 60, 64]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])]   # Am  F  C  G
-ARP = [0, 2, 1, 2, 0, 2, 1, 2]
+CH = [(45, [57, 60, 64, 67]), (41, [57, 60, 64, 65]), (48, [55, 59, 60, 64]), (43, [55, 59, 62, 64])]   # Am7 Fmaj7 Cmaj7 G6
+ARP = [0, 2, 1, 3]
 K = kick()
 for b in range(int(dur / BAR) + 2):
     t0 = b * BAR; root, ch = CH[b % 4]
+    add(pad(ch + [ch[0] + 12], BAR + 0.3), t0, 1.0)                    # warm chord bed all the way
     inbreak = brk is not None and brk - BAR <= t0 + 1e-6 < brk
     if inbreak:
-        add(pad([m + 12 for m in ch] + ch, BAR), t0, 1.4); add(bass(root, BAR * 0.95) * 0.5, t0)
-        # riser of claps on the last beat into the price
-        for k in range(8): add(clap() * (0.3 + k * 0.1), t0 + 3 * BEAT + k * BEAT / 8)
-        continue
+        add(bass(root, BAR * 0.95) * 0.4, t0); continue
     for k in range(4):
         tb = t0 + k * BEAT
-        add(K, tb, 0.9)
-        if k % 2: add(clap(), tb, 1.0, 0.48)
-        add(hat(True), tb + BEAT / 2, 1.0, 0.62)
-        for s in range(4):
-            if s != 2: add(hat(), tb + s * BEAT / 4, 0.8 if s else 1.0, 0.38)
-        add(bass(root, BEAT * 0.42), tb + BEAT / 2)                    # off-beat house bass
-        if k == 3: add(bass(root + 12, BEAT * 0.2), tb + BEAT * 0.75, 0.6)
-    for s in range(8):
-        add(pluck(ch[ARP[s]] + 12), t0 + s * BEAT / 2, 1.0, 0.3 + 0.4 * (s % 2))
-    for tb in (t0 + BEAT * 0.75, t0 + BEAT * 2.25):
-        add(stab(ch), tb, 1.0, 0.55)
+        if k % 2 == 0: add(K, tb, 0.55)                                 # half-time kick
+        if k == 2: add(clap(), tb, 0.55, 0.48)                          # one soft snap per bar
+        for s in range(2): add(hat(), tb + s * BEAT / 2, 0.55 if s else 0.75, 0.4)
+    add(bass(root, BAR * 0.48), t0, 0.7); add(bass(root, BAR * 0.45), t0 + BAR / 2, 0.55)
+    for s in range(4):
+        add(pluck(ch[ARP[s]] + 12, 0.6), t0 + s * BEAT, 0.6, 0.35 + 0.3 * (s % 2))
 if brk is not None:
     e, t = env(1.2, 0.001, 3); boom = np.sin(2 * np.pi * np.cumsum(40 + 60 * np.exp(-t * 20)) / SR) * e
     add(boom * 0.9 + kick() * 0.4 if False else boom * 0.9, brk)
 x = np.stack([L, R], 1)[:int(SR * dur)]
+a = np.exp(-2 * np.pi * 5000 / SR)                       # gentle one-pole low-pass, takes the edge off
+from scipy.signal import lfilter
+x = lfilter([1 - a], [1, -a], x, axis=0)
 x = np.tanh(x / (np.abs(x).max() + 1e-9) * 1.6) * 0.62
 t = np.arange(len(x)) / SR; x *= (np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 1.8, 0, 1))[:, None]
 with wave.open(out, 'wb') as w:
