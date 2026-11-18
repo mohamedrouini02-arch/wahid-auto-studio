@@ -1,0 +1,104 @@
+{
+ "brand": "KIA",
+ "model": "MORNING",
+ "version": "TRENDY · 2023/2024",
+ "sub": "TRENDY · 2023/2024 · 115.000 KM",
+ "chips": [
+  "زيرو صبغة",
+  "أوتوماتيك"
+ ],
+ "shots": [
+  {
+   "src": "wa/morning-trendy-2023-115k/05.jpg",
+   "d": 3.0
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/01.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/06.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/07.jpg",
+   "d": 1.5,
+   "label": [
+    "0 PEINTURE",
+    "زيرو صبغة"
+   ]
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/08.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/02.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/09.jpg",
+   "d": 1.5,
+   "label": [
+    "AUTOMATIQUE",
+    "أوتوماتيك"
+   ]
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/10.jpg",
+   "d": 1.5,
+   "label": [
+    "RADIO · BLUETOOTH",
+    "راديو وبلوتوث"
+   ]
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/03.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-trendy-2023-115k/04.jpg",
+   "d": 1.0
+  }
+ ],
+ "specs": {
+  "d": 4.5,
+  "rows": [
+   [
+    "السنة",
+    "2023/2024"
+   ],
+   [
+    "المحرك",
+    "1.0 بنزين"
+   ],
+   [
+    "العلبة",
+    "أوتوماتيك"
+   ],
+   [
+    "الكيلومتراج",
+    "115.000 كلم"
+   ],
+   [
+    "الصبغة",
+    "زيرو صبغة",
+    "ok"
+   ],
+   [
+    "السعر",
+    "أرخص مورنينغ عندنا",
+    "ok"
+   ]
+  ]
+ },
+ "price": {
+  "m": 242,
+  "was": "245",
+  "d": 3.6,
+  "chips": [
+   "✓ زيرو صبغة",
+   "✓ أوتوماتيك"
+  ]
+ }
+}

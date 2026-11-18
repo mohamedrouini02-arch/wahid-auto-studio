@@ -1,0 +1,101 @@
+{
+ "brand": "KIA",
+ "model": "MORNING",
+ "version": "PRESTIGE+ · 2024",
+ "sub": "PRESTIGE+ · 2024 · 85.000 KM",
+ "chips": [
+  "فول أوبسيون",
+  "زيرو صبغة"
+ ],
+ "shots": [
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/06.jpg",
+   "d": 3.0
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/07.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/05.jpg",
+   "d": 1.5,
+   "label": [
+    "0 PEINTURE",
+    "زيرو صبغة"
+   ]
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/08.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/04.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/02.jpg",
+   "d": 2.0,
+   "label": [
+    "ÉCRAN + GPS",
+    "شاشة ونافيقاسيون"
+   ]
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/03.jpg",
+   "d": 1.5,
+   "label": [
+    "CRUISE CONTROL",
+    "مثبت السرعة"
+   ]
+  },
+  {
+   "src": "wa/morning-prestigeplus-2024-85k/01.jpg",
+   "d": 2.0,
+   "label": [
+    "SIÈGES CHAUFFANTS",
+    "كراسي سخان"
+   ]
+  }
+ ],
+ "specs": {
+  "d": 4.5,
+  "rows": [
+   [
+    "السنة",
+    "2024"
+   ],
+   [
+    "المحرك",
+    "1.0 بنزين"
+   ],
+   [
+    "العلبة",
+    "أوتوماتيك"
+   ],
+   [
+    "الكيلومتراج",
+    "85.000 كلم"
+   ],
+   [
+    "الصبغة",
+    "زيرو صبغة",
+    "ok"
+   ],
+   [
+    "الأوبسيون",
+    "فول أوبسيون",
+    "ok"
+   ]
+  ]
+ },
+ "price": {
+  "m": 266,
+  "was": "270",
+  "d": 3.6,
+  "chips": [
+   "✓ زيرو صبغة",
+   "✓ فول أوبسيون",
+   "✓ أوتوماتيك"
+  ]
+ }
+}

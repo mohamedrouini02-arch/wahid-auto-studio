@@ -25,12 +25,12 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
   // sound
   const dir = path.dirname(out), bed = out + '.bed.wav', sfx = path.join(__dirname, '..', '..', 'studio', 'sfx');
-  execFileSync('python3', [path.join(__dirname, '..', 'comeback2', 'bed.py'), bed, String(info.duration + 0.1)]);
-  const cues = [...info.cuts.map(t => ['whoosh', t - 0.18, 0.22]), ['whoosh', info.price - 0.18, 0.3], ['pop', info.price + 0.3, 0.25], ['transition', info.end - 0.15, 0.25]];
+  execFileSync('python3', [path.join(__dirname, 'beat.py'), bed, String(info.duration + 0.1), String(info.price)]);
+  const cues = [...info.cuts.map(t => ['whoosh', t - 0.18, 0.22]), ...(info.spec ? [['whoosh', info.spec - 0.18, 0.3]] : []), ['whoosh', info.price - 0.18, 0.3], ['pop', info.price + 0.3, 0.2], ['transition', info.end - 0.15, 0.25]];
   const args = ['-loglevel', 'error', '-y', '-i', tmp, '-i', bed];
   cues.forEach(([n]) => args.push('-i', path.join(sfx, n + '.wav')));
   const fx = cues.map(([, t, v], i) => `[${i + 2}:a]adelay=${Math.max(0, Math.round(t * 1000))}:all=1,volume=${v}[c${i}]`).join(';');
-  args.push('-filter_complex', `[1:a]volume=0.55[m];${fx};[m]${cues.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cues.length + 1}:normalize=0:duration=first,alimiter=limit=0.9[a]`,
+  args.push('-filter_complex', `[1:a]volume=0.8[m];${fx};[m]${cues.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cues.length + 1}:normalize=0:duration=first,alimiter=limit=0.9[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out);
   execFileSync('ffmpeg', args, { stdio: 'inherit' });
   fs.unlinkSync(tmp); fs.unlinkSync(bed);

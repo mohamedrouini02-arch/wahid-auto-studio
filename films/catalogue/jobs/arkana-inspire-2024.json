@@ -1,0 +1,117 @@
+{
+ "brand": "RENAULT",
+ "model": "ARKANA",
+ "version": "INSPIRE · 2024",
+ "sub": "INSPIRE · 2024 · 22.925 KM",
+ "chips": [
+  "زيرو صبغة",
+  "22.925 كلم"
+ ],
+ "shots": [
+  {
+   "src": "wa/arkana-inspire-2024/01.jpg",
+   "d": 3.0,
+   "pan": -1
+  },
+  {
+   "src": "wa/arkana-inspire-2024/03.jpg",
+   "d": 1.5,
+   "label": [
+    "1.6 GTe",
+    "محرك 1.6 بنزين"
+   ]
+  },
+  {
+   "src": "wa/arkana-inspire-2024/08.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/arkana-inspire-2024/02.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/arkana-inspire-2024/07.jpg",
+   "d": 2.0,
+   "label": [
+    "22.925 KM",
+    "كيلومتراج"
+   ]
+  },
+  {
+   "src": "wa/arkana-inspire-2024/04.jpg",
+   "d": 2.0,
+   "label": [
+    "CAMÉRA + RADARS",
+    "كاميرا خلفية ورادارات"
+   ]
+  },
+  {
+   "src": "wa/arkana-inspire-2024/06.jpg",
+   "d": 1.5,
+   "label": [
+    "CUIR",
+    "كراسي جلد"
+   ]
+  },
+  {
+   "src": "wa/arkana-inspire-2024/10.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/arkana-inspire-2024/09.jpg",
+   "d": 1.5,
+   "label": [
+    "SMART KEY",
+    "مفتاح ذكي"
+   ]
+  },
+  {
+   "src": "wa/arkana-inspire-2024/05.jpg",
+   "d": 1.5,
+   "label": [
+    "0 PEINTURE",
+    "زيرو صبغة"
+   ]
+  }
+ ],
+ "specs": {
+  "d": 4.5,
+  "rows": [
+   [
+    "السنة",
+    "2024"
+   ],
+   [
+    "المحرك",
+    "1.6 بنزين"
+   ],
+   [
+    "العلبة",
+    "أوتوماتيك"
+   ],
+   [
+    "الكيلومتراج",
+    "22.925 كلم"
+   ],
+   [
+    "الصبغة",
+    "زيرو صبغة",
+    "ok"
+   ],
+   [
+    "الحالة",
+    "10/10",
+    "ok"
+   ]
+  ]
+ },
+ "price": {
+  "m": 410,
+  "d": 3.6,
+  "chips": [
+   "✓ زيرو صبغة",
+   "✓ 10/10",
+   "✓ أوتوماتيك"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "brand": "KIA",
+ "model": "MORNING",
+ "version": "PRESTIGE · 2023/2024",
+ "sub": "PRESTIGE · 2023/2024 · 53.000 KM",
+ "chips": [
+  "أوتوماتيك",
+  "53.000 كلم"
+ ],
+ "shots": [
+  {
+   "src": "wa/morning-prestige-2023-53k/04.jpg",
+   "d": 3.0
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/06.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/09.jpg",
+   "d": 1.5
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/01.jpg",
+   "d": 2.0,
+   "label": [
+    "COFFRE PEINT",
+    "صبغة في الكوفر"
+   ]
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/02.jpg",
+   "d": 2.0,
+   "label": [
+    "CUIR",
+    "كراسي جلد"
+   ]
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/03.jpg",
+   "d": 1.5,
+   "label": [
+    "AUTOMATIQUE",
+    "أوتوماتيك"
+   ]
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/05.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/07.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/08.jpg",
+   "d": 1.0
+  },
+  {
+   "src": "wa/morning-prestige-2023-53k/10.jpg",
+   "d": 2.0,
+   "label": [
+    "53.000 KM",
+    "كيلومتراج"
+   ]
+  }
+ ],
+ "specs": {
+  "d": 4.5,
+  "rows": [
+   [
+    "السنة",
+    "2023/2024"
+   ],
+   [
+    "المحرك",
+    "1.0 بنزين"
+   ],
+   [
+    "العلبة",
+    "أوتوماتيك"
+   ],
+   [
+    "الكيلومتراج",
+    "53.000 كلم"
+   ],
+   [
+    "الصبغة",
+    "صبغة في الكوفر",
+    "warn"
+   ],
+   [
+    "الكراسي",
+    "جلد"
+   ]
+  ]
+ },
+ "price": {
+  "m": 265,
+  "was": "270",
+  "d": 3.6,
+  "chips": [
+   "✓ أوتوماتيك",
+   "✓ كراسي جلد",
+   "صبغة في الكوفر"
+  ]
+ }
+}
