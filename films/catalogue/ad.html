@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<!-- One stock car as a 9:16 TikTok ad, edited the way a person edits on a phone: hook text on frame one, photos panned like a
+     hand-held camera, plain TikTok-style text, price reveal, then a clear call/WhatsApp ending.
+     setup(job) -> {duration, cuts, price, end}; seek(t) draws time t; render.js films it (TEMPLATE=ad.html).
+     Everything stays inside TikTok's safe zone: right 150px (buttons), top 200px, bottom 440px (caption + bar). -->
+<style>
+@font-face { font-family: Plex; src: url(assets/IBMPlexSansArabic-SemiBold.woff2); font-weight: 600; }
+@font-face { font-family: Plex; src: url(assets/IBMPlexSansArabic-Medium.woff2); font-weight: 500; }
+@font-face { font-family: Jost; src: url(assets/jost.woff2); font-weight: 100 900; }
+@font-face { font-family: Manal; src: url(assets/manal.ttf); }
+:root { --green: #3F9C7F; --ink: #0B0D0C; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0D0C; }
+body { font-family: Plex, 'Noto Color Emoji', sans-serif; font-weight: 600; color: #fff; }
+.lat { font-family: Jost, 'Noto Color Emoji', sans-serif; direction: ltr; unicode-bidi: isolate; }
+.shot { position: absolute; inset: 0; overflow: hidden; display: none; }
+.shot .bg { position: absolute; inset: -80px; background-size: cover; background-position: center; filter: blur(46px) brightness(.5); }
+.shot img { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+.dim { position: absolute; inset: 0; background: rgba(0,0,0,0); pointer-events: none; z-index: 20; }
+#mark { z-index: 40; position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 500 28px/1 Jost; letter-spacing: .34em; direction: ltr; color: rgba(255,255,255,.85); text-shadow: 0 2px 10px rgba(0,0,0,.5); }
+/* TikTok "background" text: each line its own white box */
+.tk { z-index: 45; position: absolute; left: 70px; right: 160px; text-align: center; line-height: 1.42; }
+.tk span { background: #fff; color: #111; padding: 6px 24px 14px; border-radius: 16px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.tk.g span { background: var(--green); color: #fff; }
+.tk.hook { top: 250px; font-size: 70px; }
+/* TikTok "outline" text for labels */
+.ol { z-index: 45; position: absolute; left: 150px; right: 150px; text-align: center; font-size: 72px; line-height: 1.25; color: #fff;
+      -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.ol small { display: block; font-size: 46px; color: #fff; margin-top: 6px; }
+/* the polished half: brand cards for the spec list and the price */
+.card { position: absolute; left: 90px; right: 170px; background: #fff; color: var(--ink); border-radius: 36px; box-shadow: 0 40px 90px rgba(0,0,0,.45); overflow: hidden; }
+.card:before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: var(--green); }
+.card .hd { display: flex; justify-content: space-between; align-items: center; padding: 38px 52px 22px 44px; }
+.card .hd b { font: 600 46px/1 Jost; direction: ltr; letter-spacing: .02em; }
+.card .hd i { font-style: normal; font: 500 30px/1 Jost; letter-spacing: .28em; color: var(--green); direction: ltr; }
+#facts { z-index: 45; top: 380px; display: none; padding-bottom: 18px; }
+#facts .row { display: flex; align-items: center; gap: 22px; padding: 22px 52px 26px 44px; border-top: 2px solid #E6ECE9; font-size: 46px; line-height: 1.25; }
+#facts .row i { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--green); color: #fff; font: 700 30px/50px Jost; text-align: center; font-style: normal; }
+#facts .row.w i { background: #D9822B; }
+#facts .row.w { color: #8A3D0C; }
+#price { z-index: 46; position: absolute; left: 0; right: 0; top: 470px; display: none; flex-direction: column; align-items: center; }
+#price .q { font-size: 84px; -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+#price .card { position: relative; left: auto; right: auto; width: 820px; margin-top: 30px; margin-left: -80px; }
+#price .num { display: flex; align-items: baseline; gap: 24px; padding: 6px 52px 0 44px; }
+#price .num b { font: 700 230px/0.95 Jost; letter-spacing: -6px; direction: ltr; color: var(--green); }
+#price .num span { font: 400 100px/1 Manal; }
+#price .s { display: flex; align-items: center; gap: 16px; margin: 18px 0 0; padding: 26px 52px 34px 44px; border-top: 2px solid #E6ECE9; font-size: 46px; }
+#end { z-index: 50; position: absolute; inset: 0; display: none; background: #fff; color: var(--ink); }
+#end .col { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; }
+#end .t { font-size: 76px; text-align: center; line-height: 1.3; }
+#end .t em { font-style: normal; color: var(--green); }
+#end .nums { display: flex; flex-direction: column; gap: 22px; margin-top: 60px; align-items: center; }
+#end .nums div { font: 600 76px/1 Jost; direction: ltr; letter-spacing: .04em; padding: 22px 54px 24px; border-radius: 70px; background: var(--green); color: #fff; }
+#end .nums div + div { background: #fff; color: var(--ink); border: 4px solid var(--ink); font-size: 64px; padding: 16px 44px 18px; }
+#end .web { font: 500 50px/1 Jost; direction: ltr; margin-top: 54px; letter-spacing: .04em; }
+#end .brand { display: flex; align-items: center; gap: 22px; margin-top: 60px; font: 500 34px/1 Jost; letter-spacing: .3em; direction: ltr; color: #4F5753; }
+</style>
+<div id="shots"></div>
+<div id="mark">WAHID AUTO</div>
+<div id="layer"></div>
+<div id="facts" class="card"></div>
+<div id="price"><div class="q" id="pq"></div><div class="card"><div class="hd"><b id="pname"></b><i>WAHID AUTO</i></div><div class="num"><b id="pn">0</b><span>مليون</span></div><div class="s" id="ps"></div></div></div>
+<div id="end"><div class="col">
+  <div class="t" id="et"></div>
+  <div class="nums"><div>📲 0557 06 04 78</div><div>0781 66 32 01</div><div>0672 14 73 90</div></div>
+  <div class="web">🌐 wahid-auto.com</div>
+  <div class="brand"><svg width="70" height="70" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#0B0D0C" stroke-width="3"/><polyline points="30,40 44,82 60,50" fill="none" stroke="#0B0D0C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,50 76,82 90,40" fill="none" stroke="#3F9C7F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>WAHID AUTO · @wahidautokr</div>
+</div></div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - x, 3), back = x => 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+let J, S = [], FACT0, PRICE0, END0, DUR;
+// a hand-held camera: slow drift + small wobble, different for every shot
+const wob = (t, k) => [Math.sin(t * 1.3 + k) * 5 + Math.sin(t * 3.1 + k * 2) * 2, Math.cos(t * 1.1 + k * 3) * 4 + Math.sin(t * 2.7 + k) * 1.5, Math.sin(t * .9 + k * 5) * .35];
+window.setup = async job => {
+  J = job; let t = 0; const box = document.getElementById('shots');
+  const all = [...J.shots.map(s => ({ ...s })), { src: (J.facts_bg || J.shots[0].src), d: J.facts_d || 4.0, kind: 'facts' },
+               { src: (J.price_bg || J.shots[0].src), d: J.price.d || 3.4, kind: 'price' }];
+  for (const s of all) {
+    const el = document.createElement('div'); el.className = 'shot';
+    el.innerHTML = `<div class="bg" style="background-image:url('${s.src}')"></div><img src="${s.src}"><div class="dim"></div>`;
+    box.appendChild(el); s.el = el; s.a = t; t += s.d; s.b = t;
+    if (s.kind === 'facts') FACT0 = s.a; if (s.kind === 'price') PRICE0 = s.a;
+    S.push(s);
+  }
+  END0 = t; DUR = END0 + (J.end_d || 4.0);
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  await document.fonts.ready;
+  // texts: hook, labels
+  const L = document.getElementById('layer'); let h = '';
+  h += `<div class="tk hook" data-a="0" data-b="${J.hook_until || S[1].b}">${J.hook.map(x => `<span>${x}</span>`).join('<br>')}</div>`;
+  S.forEach((s, i) => { if (s.txt) h += `<div class="ol" data-a="${s.a + 0.12}" data-b="${s.b}" style="top:${s.y || 1250}px">${s.txt}${s.sub ? `<small>${s.sub}</small>` : ''}</div>`; });
+  L.innerHTML = h;
+  document.getElementById('facts').innerHTML = `<div class="hd"><b>${J.name || ''}</b><i>WAHID AUTO</i></div>` +
+    J.facts.map(f => `<div class="row ${f[1] === 'w' ? 'w' : ''}"><i>${f[1] === 'w' ? '!' : '✓'}</i><span>${f[0].replace(/^[✅⚠️ℹ️❤️\uFE0F\s]+/u, '')}</span></div>`).join('');
+  document.getElementById('pname').textContent = J.name || '';
+  document.getElementById('pq').textContent = J.price.q || 'والسعر؟';
+  document.getElementById('ps').innerHTML = J.price.s || '';
+  document.getElementById('et').innerHTML = J.end_text || 'تحب تطلبها؟<br><em>اتصل ولا واتساب</em>';
+  return { duration: DUR, cuts: S.map(s => s.a).slice(1), spec: FACT0, price: PRICE0, end: END0 };
+};
+window.seek = t => {
+  for (const s of S) {
+    const on = t >= s.a && t < s.b; s.el.style.display = on ? 'block' : 'none'; if (!on) continue;
+    const img = s.el.querySelector('img'), u = t - s.a, p = u / s.d, iw = img.naturalWidth, ih = img.naturalHeight;
+    // fill most of the frame: height 1240 (or more), crop the sides, pan across the car
+    const fit = Math.max(1240 / ih, 1080 / iw) * (s.z || 1);
+    const zoom = 1 + (s.zoom ?? 0.06) * ease(p) + (s.punch ? 0.10 * (1 - ease(clamp(u / 0.35))) : 0) + (S.indexOf(s) > 0 ? 0.05 * (1 - ease(clamp(u / 0.22))) : 0);
+    const w = iw * fit * zoom, room = Math.max(0, (w - 1080) / 2), pan = s.pan ?? (S.indexOf(s) % 2 ? -1 : 1);
+    const x = (s.x ?? 0) * room + pan * room * 0.55 * (p - 0.5), [wx, wy, wr] = wob(t, S.indexOf(s) * 1.7);
+    img.style.width = (iw * fit) + 'px';
+    const cut = S.indexOf(s) > 0 ? 1 - clamp(u / 0.16) : 0;
+    img.style.filter = `contrast(1.05) saturate(1.08) blur(${cut * 7}px)`;
+    img.style.transform = `translate(calc(-50% + ${x + wx}px), calc(-50% + ${(s.yoff || -40) + wy}px)) scale(${zoom}) rotate(${wr}deg)`;
+    s.el.querySelector('.dim').style.background = s.kind ? 'rgba(0,0,0,.42)' : 'rgba(0,0,0,0)';
+  }
+  document.querySelectorAll('#layer > div').forEach(e => {
+    const a = +e.dataset.a, b = +e.dataset.b, on = t >= a && t < b; e.style.display = on ? 'block' : 'none';
+    if (on) { const k = clamp((t - a) / 0.22); e.style.transform = `scale(${0.82 + 0.18 * back(k)})`; e.style.opacity = clamp(k * 3); }
+  });
+  const F = document.getElementById('facts'), ft = t - FACT0; F.style.display = ft >= 0 && t < PRICE0 ? 'block' : 'none';
+  const kc = clamp((ft - 0.05) / 0.35); F.style.opacity = kc; F.style.transform = `translateY(${(1 - ease(kc)) * 70}px)`;
+  F.querySelectorAll('.row').forEach((e, i) => { const k = clamp((ft - 0.4 - i * 0.3) / 0.25); e.style.opacity = k; e.style.transform = `translateX(${(1 - ease(k)) * -40}px)`; });
+  const P = document.getElementById('price'), pt = t - PRICE0; P.style.display = pt >= 0 && t < END0 ? 'flex' : 'none';
+  if (pt >= 0) {
+    const q = P.querySelector('.q'), n = P.querySelector('.card'), s = P.querySelector('.s');
+    const k1 = clamp(pt / 0.2), k2 = clamp((pt - 0.75) / 0.25), cnt = clamp((pt - 0.75) / 0.9);
+    q.style.transform = `scale(${0.8 + 0.2 * back(k1)})`; q.style.opacity = k1 > 0 ? 1 : 0;
+    n.style.opacity = k2 > 0 ? 1 : 0; n.style.transform = `scale(${0.85 + 0.15 * back(k2)})`;
+    document.getElementById('pn').textContent = Math.round(J.price.m * ease(cnt));
+    s.style.opacity = clamp((pt - 1.8) / 0.2);
+  }
+  const N = document.getElementById('end'), et = t - END0; N.style.display = et >= 0 ? 'block' : 'none';
+  if (et >= 0) N.querySelectorAll('.col > *').forEach((e, i) => { const k = clamp((et - 0.05 - i * 0.18) / 0.25); e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `translateY(${(1 - ease(k)) * 40}px)`; });
+};
+</script>

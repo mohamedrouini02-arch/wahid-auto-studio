@@ -3,8 +3,8 @@ python replate.py  -> reads plate_quads.json (corners as fractions of the photo)
 (every photo of every listed car is copied there, so jobs can point at one folder) and crops to check in $CHECK."""
 import json, os, glob, shutil, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, '../../catalogue'); DST = os.path.join(HERE, '../../catalogue-wa')
-Q = json.load(open(os.path.join(HERE, 'plate_quads.json'))); CHECK = os.environ.get('CHECK')
+HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.environ.get('SRC', os.path.join(HERE, '../../catalogue')); DST = os.environ.get('DST', os.path.join(HERE, '../../catalogue-wa'))
+Q = json.load(open(os.path.join(HERE, os.environ.get('QUADS', 'plate_quads.json')))); CHECK = os.environ.get('CHECK')
 def plate(w=1040, h=220):
     im = Image.new('RGB', (w, h), (246, 247, 245)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([6, 6, w - 7, h - 7], 22, outline=(20, 24, 22), width=10)
@@ -14,7 +14,7 @@ def plate(w=1040, h=220):
     d.rectangle([34, 40, 74, h - 40], fill=(63, 156, 127))   # green band on the left like a Korean plate's flag
     return cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
 P = plate()
-cars = sorted({k.split('/')[0] for k in Q} | {os.path.basename(p)[:-5] for p in glob.glob(os.path.join(HERE, 'jobs/*.json'))})
+cars = sorted({k.split('/')[0] for k in Q} | ({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(HERE, 'jobs/*.json'))} if 'QUADS' not in os.environ else set()))
 for car in cars:
     os.makedirs(os.path.join(DST, car), exist_ok=True)
     for f in sorted(glob.glob(os.path.join(SRC, car, '*.jpg'))):
@@ -22,7 +22,7 @@ for car in cars:
         if key not in Q: shutil.copy(f, out); continue
         im = cv2.imread(f); H, W = im.shape[:2]
         q = np.float32([[x * W, y * H] for x, y in Q[key]])
-        c = q.mean(0); q = c + (q - c) * 1.12                    # cover a little past the edge
+        c = q.mean(0); q = c + (q - c) * float(os.environ.get("GROW", "1.12"))                    # cover a little past the edge
         h, w = P.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q)
         warp = cv2.warpPerspective(P, M, (W, H), flags=cv2.INTER_AREA)
         mask = cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, (W, H))

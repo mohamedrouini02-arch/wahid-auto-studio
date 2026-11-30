@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const job = JSON.parse(fs.readFileSync(jobPath, 'utf8')); const FPS = 30;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => { console.log('PAGE ERROR', e.message); process.exit(1); });
-  await p.goto('file://' + path.join(__dirname, 'car.html'));
+  await p.goto('file://' + path.join(__dirname, process.env.TEMPLATE || 'car.html'));
   const info = await p.evaluate(j => window.setup(j), job);
   console.log(JSON.stringify(info));
   if (stills) {
@@ -31,7 +31,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const args = ['-loglevel', 'error', '-y', '-i', tmp, '-i', bed];
   cues.forEach(([n]) => args.push('-i', path.join(sfx, n + '.wav')));
   const fx = cues.map(([, t, v], i) => `[${i + 2}:a]adelay=${Math.max(0, Math.round(t * 1000))}:all=1,volume=${v}[c${i}]`).join(';');
-  args.push('-filter_complex', `[1:a]volume=0.42[m];${fx};[m]${cues.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cues.length + 1}:normalize=0:duration=first,alimiter=limit=0.9[a]`,
+  args.push('-filter_complex', `[1:a]volume=${process.env.NO_MUSIC ? 0 : 0.42}[m];${fx};[m]${cues.map((_, i) => `[c${i}]`).join('')}amix=inputs=${cues.length + 1}:normalize=0:duration=first,alimiter=limit=0.9[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out);
   execFileSync('ffmpeg', args, { stdio: 'inherit' });
   fs.unlinkSync(tmp); fs.unlinkSync(bed);
