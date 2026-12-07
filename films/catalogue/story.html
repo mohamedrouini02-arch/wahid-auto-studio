@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<!-- "Honest story" style: one car told as 8 frames (cover hook → the truth about its body → chassis → options → numbers
+     → photos → price → call). Exported two ways: 8 still slides for a TikTok photo carousel, and the same frames as a
+     short video (setup(job) -> {duration, cuts, price, end, scenes}; seek(t)). Dark, editorial, accent = the car's colour.
+     Text stays inside TikTok's safe zone (right 150px, top 200px, bottom 420px). -->
+<style>
+@font-face { font-family: Plex; src: url(assets/IBMPlexSansArabic-SemiBold.woff2); font-weight: 600; }
+@font-face { font-family: Plex; src: url(assets/IBMPlexSansArabic-Medium.woff2); font-weight: 500; }
+@font-face { font-family: Jost; src: url(assets/jost.woff2); font-weight: 100 900; }
+:root { --bg: #0E0F0F; --ink: #F4F2EE; --mute: #A3A6A4; --acc: #E2343F; --ok: #46C08F; --warn: #F2A03D; --line: rgba(244,242,238,.14); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+body { font-family: Plex, 'Noto Color Emoji', sans-serif; font-weight: 600; color: var(--ink); }
+.lat { font-family: Jost, sans-serif; direction: ltr; unicode-bidi: isolate; }
+.sc { position: absolute; inset: 0; display: none; overflow: hidden; background: var(--bg); }
+.pad { position: absolute; left: 90px; right: 160px; }
+.top { position: absolute; top: 150px; left: 90px; right: 160px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.top .b { font: 500 26px/1 Jost; letter-spacing: .34em; direction: ltr; color: rgba(244,242,238,.85); }
+.top .n { font: 500 26px/1 Jost; direction: ltr; color: rgba(244,242,238,.6); }
+.ph { position: absolute; overflow: hidden; border-radius: 34px; background: #1b1c1c; }
+.ph img { position: absolute; left: 50%; top: 50%; min-width: 100%; min-height: 100%; transform-origin: 50% 50%; object-fit: cover; }
+.k { font-size: 40px; color: var(--mute); font-weight: 500; }
+h1 { font-size: 96px; line-height: 1.12; font-weight: 600; letter-spacing: -.5px; }
+h2 { font-size: 74px; line-height: 1.15; font-weight: 600; }
+em { font-style: normal; color: var(--acc); }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 20px; border-radius: 60px; font-size: 40px; background: rgba(244,242,238,.08); border: 2px solid var(--line); }
+.chip i { width: 16px; height: 16px; border-radius: 50%; background: var(--ok); flex: none; margin-top: 6px; }
+.swipe { display: inline-flex; align-items: center; gap: 16px; font-size: 40px; color: var(--ink); background: var(--acc); padding: 14px 30px 20px; border-radius: 60px; }
+/* cover */
+#s1 .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,15,15,.55) 0%, rgba(14,15,15,0) 22%, rgba(14,15,15,0) 48%, rgba(14,15,15,.92) 74%, #0E0F0F 100%); }
+#s1 .pad { top: 1080px; }
+#s1 .lat.big { white-space: nowrap; font: 600 104px/1 Jost; letter-spacing: -2px; display: block; text-align: right; }
+/* diagram */
+#s2 svg .p { fill: #2A2C2C; stroke: #0E0F0F; stroke-width: 6; }
+#s2 svg .p.paint { fill: var(--warn); }
+#s2 svg .p.repl { fill: var(--acc); }
+.leg { display: flex; gap: 30px; flex-wrap: wrap; font-size: 38px; color: var(--ink); }
+.leg span { display: inline-flex; align-items: center; gap: 12px; }
+.leg b { width: 34px; height: 34px; border-radius: 9px; display: block; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.list div { display: flex; align-items: center; gap: 22px; font-size: 44px; padding: 20px 0 24px; border-bottom: 2px solid var(--line); }
+.list div i { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 700 28px/1 Jost; font-style: normal; color: #0E0F0F; background: var(--ok); }
+.list div.w i { background: var(--warn); }
+.list div.r i { background: var(--acc); color: #fff; }
+/* numbers */
+.big3 { display: flex; flex-direction: column; gap: 34px; }
+.big3 div { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--line); padding-bottom: 26px; }
+.big3 b { font: 600 150px/0.9 Jost; letter-spacing: -4px; direction: ltr; }
+.big3 span { font-size: 44px; color: var(--mute); }
+/* price */
+#s7 .price { display: flex; align-items: baseline; gap: 28px; }
+#s7 .price b { font: 700 330px/0.85 Jost; letter-spacing: -10px; color: var(--acc); direction: ltr; }
+#s7 .price span { font-size: 110px; }
+/* cta */
+.nums { display: flex; flex-direction: column; gap: 22px; }
+.nums div { white-space: nowrap; font: 600 70px/1 Jost; direction: ltr; text-align: right; letter-spacing: .03em; }
+.nums div:first-child { color: var(--acc); font-size: 82px; }
+</style>
+
+<div id="s1" class="sc"></div>
+<div id="s2" class="sc"></div>
+<div id="s3" class="sc"></div>
+<div id="s4" class="sc"></div>
+<div id="s5" class="sc"></div>
+<div id="s6" class="sc"></div>
+<div id="s7" class="sc"></div>
+<div id="s8" class="sc"></div>
+
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => 1 - Math.pow(1 - x, 3);
+let J, SC = [], DUR;
+const topBar = (i, n) => `<div class="top"><span class="b">WAHID AUTO</span><span class="n">${i}/${n}</span></div>`;
+const ph = (src, css, focus = '50% 50%') => `<div class="ph" style="${css}"><img src="${src}" style="width:100%;height:100%;object-fit:cover;object-position:${focus};left:0;top:0"></div>`;
+
+// Top view of a small hatchback, front at the top; the car's left is on the left. Panel keys match the app.
+const CAR = `<svg viewBox="0 0 520 1000" width="520" height="1000">
+  <rect class="p" data-k="pc_av" x="70" y="10" width="380" height="70" rx="34"/>
+  <rect class="p" data-k="capot" x="95" y="86" width="330" height="190" rx="26"/>
+  <rect class="p" data-k="aile_avg" x="20" y="90" width="68" height="200" rx="22"/>
+  <rect class="p" data-k="aile_avd" x="432" y="90" width="68" height="200" rx="22"/>
+  <rect class="p" data-k="toit" x="120" y="300" width="280" height="390" rx="30" style="fill:#1F2121"/>
+  <rect class="p" data-k="porte_avg" x="20" y="300" width="88" height="190" rx="18"/>
+  <rect class="p" data-k="porte_avd" x="412" y="300" width="88" height="190" rx="18"/>
+  <rect class="p" data-k="porte_arg" x="20" y="498" width="88" height="180" rx="18"/>
+  <rect class="p" data-k="porte_ard" x="412" y="498" width="88" height="180" rx="18"/>
+  <rect class="p" data-k="aile_arg" x="20" y="686" width="68" height="200" rx="22"/>
+  <rect class="p" data-k="aile_ard" x="432" y="686" width="68" height="200" rx="22"/>
+  <rect class="p" data-k="coffre" x="95" y="700" width="330" height="200" rx="26"/>
+  <rect class="p" data-k="pc_ar" x="70" y="910" width="380" height="72" rx="34"/>
+</svg>`;
+
+window.setup = async job => {
+  J = job; const n = 8, P = J.photos;
+  document.getElementById('s1').innerHTML = ph(P.cover, 'inset:0;border-radius:0', P.coverFocus || '50% 50%') + `<div class="shade"></div>` + topBar(1, n) +
+    `<div class="pad"><span class="lat big">${J.name}</span><h1 style="margin-top:18px">${J.hook[0]}</h1><h1><em>${J.hook[1]}</em></h1>
+     <div style="margin-top:40px"><span class="swipe">${J.swipe || 'شوف الحقيقة كاملة ←'}</span></div></div>`;
+  document.getElementById('s2').innerHTML = topBar(2, n) +
+    `<div class="pad" style="top:240px"><div class="k">${J.body.kicker}</div><h2 style="margin-top:10px">${J.body.title}</h2></div>
+     <div style="position:absolute;top:520px;right:160px;transform:scale(.78);transform-origin:top right">${CAR}</div>
+     <div class="pad" style="top:560px;left:90px;right:620px"><div class="leg" style="flex-direction:column;gap:26px">
+       <span><b style="background:var(--warn)"></b>صبغة</span><span><b style="background:var(--acc)"></b>مبدّل</span><span><b style="background:#2A2C2C;border:2px solid var(--line)"></b>أصلي</span></div></div>
+     <div class="pad" style="top:1330px"><div class="list">${J.body.lines.map(l => `<div class="${l[1] || ''}"><i>${l[1] === 'w' ? '!' : l[1] === 'r' ? '↻' : '✓'}</i><span>${l[0]}</span></div>`).join('')}</div></div>`;
+  const s2 = document.getElementById('s2');
+  (J.body.paint || []).forEach(k => s2.querySelector(`[data-k="${k}"]`)?.classList.add('paint'));
+  (J.body.replaced || []).forEach(k => s2.querySelector(`[data-k="${k}"]`)?.classList.add('repl'));
+  document.getElementById('s3').innerHTML = topBar(3, n) +
+    `<div class="pad" style="top:240px"><div class="k">${J.chassis.kicker}</div><h2 style="margin-top:10px">${J.chassis.title}</h2></div>` +
+    ph(P.under[0], 'left:90px;right:160px;top:560px;height:500px', '50% 8%') + ph(P.under[1], 'left:90px;right:160px;top:1090px;height:330px', '50% 12%') +
+    `<div class="pad" style="top:1450px"><span class="chip"><i></i>${J.chassis.note}</span></div>`;
+  document.getElementById('s4').innerHTML = topBar(4, n) + ph(P.options, 'left:90px;right:160px;top:230px;height:560px') +
+    `<div class="pad" style="top:840px"><h2>${J.options.title}</h2></div>
+     <div class="pad" style="top:1000px;display:flex;flex-wrap:wrap;gap:16px">${J.options.list.map(x => `<span class="chip"><i></i>${x}</span>`).join('')}</div>`;
+  document.getElementById('s5').innerHTML = topBar(5, n) + ph(P.numbers, 'left:90px;right:160px;top:230px;height:620px') +
+    `<div class="pad" style="top:920px"><div class="big3">${J.numbers.map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>`;
+  document.getElementById('s6').innerHTML = topBar(6, n) +
+    ph(P.gallery[0], 'left:90px;right:160px;top:230px;height:640px') +
+    ph(P.gallery[1], 'right:160px;width:405px;top:900px;height:560px') + ph(P.gallery[2], 'left:90px;width:405px;top:900px;height:560px');
+  document.getElementById('s7').innerHTML = ph(P.price, 'inset:0;border-radius:0;opacity:.32') + topBar(7, n) +
+    `<div class="pad" style="top:520px"><div class="k lat" style="text-align:right">${J.price.kicker}</div>
+       <div class="price" style="margin-top:20px"><b>${J.price.m}</b><span>مليون</span></div>
+       <div style="margin-top:60px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">${J.price.chips.map(x => `<span class="chip"><i></i>${x}</span>`).join('')}</div></div>`;
+  document.getElementById('s8').innerHTML = topBar(8, n) +
+    `<div class="pad" style="top:330px"><h2>${J.cta.title}</h2><div class="k" style="margin-top:24px">${J.cta.sub}</div>
+     <div class="nums" style="margin-top:80px"><div>📲 0557 06 04 78</div><div>0781 66 32 01</div><div>0672 14 73 90</div></div>
+     <div class="lat" style="margin-top:70px;font:500 50px/1 Jost;text-align:right">wahid-auto.com</div>
+     <div class="lat" style="margin-top:22px;font:500 40px/1 Jost;text-align:right;color:var(--mute)">@wahidautokr · Jijel</div></div>`;
+  const d = J.durations || [3.0, 4.2, 3.2, 3.8, 3.0, 2.6, 3.4, 3.6]; let t = 0;
+  SC = d.map((x, i) => { const s = { el: document.getElementById('s' + (i + 1)), a: t, b: t + x }; t += x; return s; });
+  DUR = t;
+  await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  await document.fonts.ready;
+  return { duration: DUR, cuts: SC.map(s => s.a).slice(1), spec: null, price: SC[6].a, end: SC[7].a, scenes: SC.map(s => [s.a, s.b]) };
+};
+window.seek = t => {
+  SC.forEach((s, i) => {
+    const on = t >= s.a && t < s.b || (i === SC.length - 1 && t >= s.b); s.el.style.display = on ? 'block' : 'none'; if (!on) return;
+    const u = t - s.a, p = clamp(u / (s.b - s.a));
+    // photos drift slowly; text blocks rise in one after another
+    s.el.querySelectorAll('.ph img').forEach((im, k) => { im.style.transform = `scale(${1.04 + 0.05 * p}) translate(${(k % 2 ? -1 : 1) * 10 * p}px, 0)`; });
+    s.el.querySelectorAll('.pad > *, .top').forEach((e, k) => { const q = clamp((u - 0.08 - k * 0.12) / 0.4); e.style.opacity = q; e.style.transform = `translateY(${(1 - ease(q)) * 40}px)`; });
+    s.el.querySelectorAll('.list > div, .big3 > div, .chip').forEach((e, k) => { const q = clamp((u - 0.35 - k * 0.16) / 0.35); e.style.opacity = q; e.style.transform = `translateY(${(1 - ease(q)) * 30}px)`; });
+    s.el.querySelectorAll('svg .paint, svg .repl').forEach((e, k) => { const q = clamp((u - 0.5 - k * 0.22) / 0.25); e.style.opacity = 0.25 + 0.75 * q; });
+    if (i === 6) { const b = s.el.querySelector('.price b'); b.textContent = Math.round(J.price.m * ease(clamp((u - 0.3) / 1.0))); }
+  });
+};
+</script>
